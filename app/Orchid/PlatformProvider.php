@@ -34,15 +34,10 @@ class PlatformProvider extends OrchidServiceProvider
     public function menu(): array
     {
         return [
-            Menu::make('Get Started')
+            Menu::make('About ORCHID and Laravel')
                 ->icon('bs.book')
                 ->title('Navigation')
                 ->route(config('platform.index')),
-
-            Menu::make('Cards')
-                ->icon('bs.card-text')
-                ->route('platform.example.cards')
-                ->divider(),
 
             Menu::make(__('Users'))
                 ->icon('bs.people')
@@ -56,10 +51,16 @@ class PlatformProvider extends OrchidServiceProvider
                 ->permission('platform.systems.roles')
                 ->divider(),
 
-            Menu::make('Posts')
-                ->icon('bag')
+            Menu::make('PostsCRUD')
+                ->icon('cpu')
                 ->route('platform.posts')
-                ->permission('platform.systems.roles')
+                ->permission('platform.systems.postsCRUD')
+                ->title('PostsCRUD'),
+
+            Menu::make('Posts')
+                ->icon('eye')
+                ->route('platform.postview')
+                ->permission('platform.systems.posts')
                 ->title('Posts'),
     ];
 }
@@ -74,8 +75,8 @@ class PlatformProvider extends OrchidServiceProvider
         return [
             ItemPermission::group(__('System'))
                 ->addPermission('platform.systems.roles', __('Roles'))
-                ->addPermission('platform.systems.posts_r', __('Posts/R'))
-                ->addPermission('platform.systems.posts_cud', __('Posts/CUD'))
+                ->addPermission('platform.systems.postsCRUD', __('PostsCRUD'))
+                ->addPermission('platform.systems.posts', __('Posts'))
                 ->addPermission('platform.systems.users', __('Users')),
         ];
     }

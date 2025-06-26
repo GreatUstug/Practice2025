@@ -39,7 +39,7 @@ class PostScreen extends Screen
 
     public function description(): ?string
     {
-        return "If you see this, you can see posts(If they exist)";
+        return "Forget hope, everyone who enters here";
     }
 
     /**
@@ -66,16 +66,22 @@ class PostScreen extends Screen
 {
     return [
         Layout::table('posts', [
-            TD::make('id'),
             TD::make('title'),
             TD::make('text'),
-            TD::make('Actions')
-            ->alignRight()
+            TD::make('Delete')
             ->render(function (post $post) {
                 return Button::make('Delete Post')
                 ->confirm('After deleting, the post will be gone forever.')
+                ->icon('trash')
                 ->method('delete', ['post' => $post->id]);
             }),
+            TD::make('Update Action')
+            ->render(function (post $post) {
+                return Button::make('Update Post')
+                ->confirm('After updating, the post will hit different.')
+                ->icon('pencil')
+                ->method('update', ['post' => $post->id]);
+            })
         ]),
         Layout::modal('postModal', Layout::rows([
             Input::make('post.text')
@@ -89,6 +95,16 @@ class PostScreen extends Screen
         ]))
             ->title('Create Post')
             ->applyButton('Add Post'),
+        Layout::modal('editModal', Layout::rows([
+            Input::make('post.title')
+                ->title('title'),
+                //->value($post->title),
+            Input::make('post.text')
+                ->title('text'),
+                //->value($post->text),
+        ]))
+    ->title('Edit Post')
+    ->applyButton('Save Changes'),
     ];
 }
 
@@ -109,6 +125,19 @@ public function create(Request $request)
 public function delete(post $post)
 {
     $post->delete();
+}
+
+public function update(Request $request, Post $post)
+{
+    $request->validate([
+        'post.title' => 'required|max:255',
+        'post.text' => 'required|max:255',
+    ]);
+    
+    $post = Post::find($post->id);
+    $post->title = $request->input('post.title');
+    $post->text = $request->input('post.text');
+    $post->save();
 }
 
 }
