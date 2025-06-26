@@ -8,6 +8,9 @@ use Orchid\Support\Facades\Layout;
 use Orchid\Screen\Actions\ModalToggle;
 use App\Models\post;
 use Illuminate\Http\Request;
+use Orchid\Screen\TD;
+use Orchid\Screen\Actions\Button;
+
 use Post as GlobalPost;
 
 class PostScreen extends Screen
@@ -18,9 +21,11 @@ class PostScreen extends Screen
      * @return array
      */
     public function query(): iterable
-    {
-        return [];
-    }
+{
+    return [
+        'posts' => post::latest()->get(),
+    ];
+}
 
     /**
      * The name of the screen displayed in the header.
@@ -60,11 +65,27 @@ class PostScreen extends Screen
     public function layout(): iterable
 {
     return [
+        Layout::table('posts', [
+            TD::make('id'),
+            TD::make('title'),
+            TD::make('text'),
+            TD::make('Actions')
+            ->alignRight()
+            ->render(function (post $post) {
+                return Button::make('Delete Post')
+                ->confirm('After deleting, the post will be gone forever.')
+                ->method('delete', ['post' => $post->id]);
+            }),
+        ]),
         Layout::modal('postModal', Layout::rows([
-            Input::make('post.name')
-                ->title('Name')
-                ->placeholder('Enter post name')
-                ->help('The name of the post to be created.'),
+            Input::make('post.text')
+                ->title('text')
+                ->placeholder('Enter post text')
+                ->help('The text of the post to be created.'),
+            Input::make('post.title')
+                ->title('title')
+                ->placeholder('Enter post title')
+                ->help('The title of the post to be created.'),
         ]))
             ->title('Create Post')
             ->applyButton('Add Post'),
@@ -75,11 +96,19 @@ public function create(Request $request)
 {
     // Validate form data, save task to database, etc.
     $request->validate([
-        'post.text_of_post' => 'required|max:255',
+        'post.title' => 'required|max:255',
+        'post.text' => 'required|max:255',
     ]);
 
     $post = new Post();
-    $post->text_of_post = $request->input('post.text_of_post');
+    $post->title = $request->input('post.title');
+    $post->text = $request->input('post.text');
     $post->save();
 }
+
+public function delete(post $post)
+{
+    $post->delete();
+}
+
 }
