@@ -50,18 +50,6 @@ class PlatformProvider extends OrchidServiceProvider
                 ->route('platform.systems.roles')
                 ->permission('platform.systems.roles')
                 ->divider(),
-
-            Menu::make('PostsCRUD')
-                ->icon('cpu')
-                ->route('platform.posts')
-                ->permission('platform.systems.postsCRUD')
-                ->title('PostsCRUD'),
-
-            Menu::make('Posts')
-                ->icon('eye')
-                ->route('platform.postview')
-                ->permission('platform.systems.posts')
-                ->title('Posts'),
     ];
 }
 
@@ -75,8 +63,6 @@ class PlatformProvider extends OrchidServiceProvider
         return [
             ItemPermission::group(__('System'))
                 ->addPermission('platform.systems.roles', __('Roles'))
-                ->addPermission('platform.systems.postsCRUD', __('PostsCRUD'))
-                ->addPermission('platform.systems.posts', __('Posts'))
                 ->addPermission('platform.systems.users', __('Users')),
         ];
     }

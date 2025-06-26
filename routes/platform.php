@@ -17,7 +17,6 @@ use App\Orchid\Screens\User\UserProfileScreen;
 use Illuminate\Support\Facades\Route;
 use Tabuna\Breadcrumbs\Trail;
 use App\Orchid\Screens\PostScreen;
-use App\Orchid\Screens\PostViewScreen;
 
 /*
 |--------------------------------------------------------------------------
@@ -84,22 +83,6 @@ Route::screen('roles', RoleListScreen::class)
         ->push(__('Roles'), route('platform.systems.roles')));
 
 
-Route::screen('posts', PostScreen::class)
-    ->name('platform.posts')
-    ->breadcrumbs(function (Trail $trail){
-        return $trail
-            ->parent('platform.index')
-            ->push('Posts');
-    });
-
-Route::screen('posts', PostScreen::class)
-    ->name('platform.posts')
-    ->breadcrumbs(function (Trail $trail){
-        return $trail
-            ->parent('platform.index')
-            ->push('Posts');
-    });
-
 Route::screen('/examples/form/fields', ExampleFieldsScreen::class)->name('platform.example.fields');
 Route::screen('/examples/form/advanced', ExampleFieldsAdvancedScreen::class)->name('platform.example.advanced');
 Route::screen('/examples/form/editors', ExampleTextEditorsScreen::class)->name('platform.example.editors');
@@ -107,7 +90,5 @@ Route::screen('/examples/form/actions', ExampleActionsScreen::class)->name('plat
 
 Route::screen('/examples/layouts', ExampleLayoutsScreen::class)->name('platform.example.layouts');
 Route::screen('/examples/charts', ExampleChartsScreen::class)->name('platform.example.charts');
-Route::screen('post', PostScreen::class)->name('platform.posts');
-Route::screen('post', PostViewScreen::class)->name('platform.postview');
 
 // Route::screen('idea', Idea::class, 'platform.screens.idea');
