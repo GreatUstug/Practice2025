@@ -41,7 +41,11 @@ class PostResource extends Resource
     public function columns(): array
     {
         return [
-            TD::make('id'),
+            TD::make('id', 'id'),
+            
+            TD::make('title', 'title'),
+            
+            TD::make('text','text'),
 
             TD::make('created_at', 'Date of creation')
                 ->render(function ($model) {
