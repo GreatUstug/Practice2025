@@ -19,7 +19,6 @@ class Post extends Model
     protected static function booted()
     {
         static::creating(function ($post) {
-            // Устанавливаем user_id автоматически при создании поста
             $post->user_id = Auth::id();
         });
     }
