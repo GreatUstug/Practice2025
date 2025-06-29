@@ -10,12 +10,19 @@ class PostController extends Controller
 {
     public function store(Request $request)
     {
-        $validatedData = $request->validate([
+        try{
+            $validatedData = $request->validate([
             'title' => 'required|string|max:255',
-            'text' => 'required|string'         
-        ]);
+            'text' => 'required|string',       
+            ]);
 
-        $post = Post::create($validatedData); // Корректное использование модели
-        return response()->json(['message' => 'Пост успешно создан!', 'post' => $post], 201);
+            $post = Post::create($validatedData, );
+            return response()->json(['message' => 'Пост успешно создан!', 'post' => $post], 201);
+        } catch (\Throwable $e) {
+            return response()->json([
+            'message' => 'Internal server error',
+            'details' => $e->getMessage()
+            ], 500);
+        }
     }
 }

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Orchid\Screen\AsSource;
 use Orchid\Attachment\Attachable;
 use Orchid\Filters\Filterable;
+use Illuminate\Support\Facades\Auth;
 
 class Post extends Model
 {
@@ -14,5 +15,19 @@ class Post extends Model
         'title', // разрешаем присваивать title
         'text',  // разрешаем присваивать text
     ];
+    
+    protected static function booted()
+    {
+        static::creating(function ($post) {
+            // Устанавливаем user_id автоматически при создании поста
+            $post->user_id = Auth::id();
+        });
+    }
+
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
     use HasFactory, AsSource, Filterable, Attachable;
 }
