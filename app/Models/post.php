@@ -8,7 +8,11 @@ use Orchid\Screen\AsSource;
 use Orchid\Attachment\Attachable;
 use Orchid\Filters\Filterable;
 
-class post extends Model
+class Post extends Model
 {
+    protected $fillable = [
+        'title', // разрешаем присваивать title
+        'text',  // разрешаем присваивать text
+    ];
     use HasFactory, AsSource, Filterable, Attachable;
 }
