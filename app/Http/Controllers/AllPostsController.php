@@ -14,11 +14,21 @@ class AllPostsController extends Controller
             $order = $request->input('order', 'desc');
             $limit = $request->input('limit', 10);
             $offset = $request->input('offset', 0);
+            $startdate = $request->input('startdate');
+            $enddate = $request->input('enddate');
 
             $publicationsQuery = Post::select('*')
-                ->when($sortBy && in_array($sortBy, ['title', 'created_at']), function ($query) use ($sortBy, $order) {
-                    $query->orderBy($sortBy, $order);
-                });
+                ->when($startdate, function ($query) use ($startdate) {
+                                        $query->where('created_at', '>=', $startdate);
+                                    })
+                                    ->when($enddate, function ($query) use ($enddate) {
+                                        $query->where('created_at', '<=', $enddate);
+                                    });
+
+            
+            if (in_array($sortBy, ['title', 'created_at'])) {
+                $publicationsQuery->orderBy($sortBy, $order);
+            }
 
             $publications = $publicationsQuery->skip($offset)->take($limit)->get();
 
