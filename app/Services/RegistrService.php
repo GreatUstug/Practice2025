@@ -13,7 +13,7 @@ class RegistrService
         UserValidator::validateRegistr($data);
         $data['password'] = Hash::make($data['password']);
         $user = User::create($data);
-        $token = $user->createToken($data['device_name'] ?: 'default_device')->plainTextToken;
+        $token = $user->createToken($data['device_name'])->plainTextToken;
         return $token;
     }
 }

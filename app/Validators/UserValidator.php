@@ -11,16 +11,16 @@ class UserValidator
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
             'password' => 'required|string|max:255',
-            'device_name' => 'string|max:255'  
+            'device_name' => 'nullable|string|max:255'  
         ])->validate();
     }
 
-    public static function validateLogin(array $data)
+    public static function validateAuth(array $data)
     {
         Validator::make($data, [
             'email' => 'required|email',
             'password' => 'required',
-            'device_name' => 'string|max:255'
+            'device_name' => 'nullable|string|max:255'
         ])->validate();
     }
 }
