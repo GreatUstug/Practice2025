@@ -5,11 +5,22 @@ use Illuminate\Support\Facades\Validator;
 
 class UserValidator
 {
-    public static function validateCreate(array $data)
+    public static function validateRegistr(array $data)
     {
         Validator::make($data, [
-            'title' => 'required|string|max:255',
-            'text' => 'required|string',
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users',
+            'password' => 'required|string|max:255',
+            'device_name' => 'string|max:255'  
+        ])->validate();
+    }
+
+    public static function validateLogin(array $data)
+    {
+        Validator::make($data, [
+            'email' => 'required|email',
+            'password' => 'required',
+            'device_name' => 'string|max:255'
         ])->validate();
     }
 }
