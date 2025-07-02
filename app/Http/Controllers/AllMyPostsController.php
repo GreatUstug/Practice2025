@@ -19,8 +19,8 @@ class AllMyPostsController extends Controller
 
             $publicationsQuery = Post::select('*');
             $publicationsQuery -> where('user_id', $user_id);
-            $startdate = $request->input('startdate');
-            $enddate = $request->input('enddate');
+            $startdate = $request->input('startdate', null);
+            $enddate = $request->input('enddate', null);
 
             $publicationsQuery = Post::select('*')
                 ->when($startdate, function ($query) use ($startdate) {

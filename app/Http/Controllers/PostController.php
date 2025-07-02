@@ -20,10 +20,9 @@ class PostController extends Controller
             return response()->json(['message' => 'Пост успешно создан!', 'post' => $post], 201);
         } catch (\Throwable $e) {
             return response()->json([
-                'message' => 'Serever Error',
+                'message' => 'Server Error',
                 'details' => $e->getMessage(),
             ], 500);
         }
     }
 }
-?>
