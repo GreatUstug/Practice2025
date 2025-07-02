@@ -10,7 +10,7 @@ class AllPostsController extends Controller
     
     protected $showAllService;
 
-    public function __constructService(AllPostsService $showAllService)
+    public function __construct(AllPostsService $showAllService)
     {
         $this->showAllService = $showAllService;
     }
