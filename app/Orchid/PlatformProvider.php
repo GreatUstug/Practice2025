@@ -7,8 +7,6 @@ namespace App\Orchid;
 use Orchid\Platform\Dashboard;
 use Orchid\Platform\ItemPermission;
 use Orchid\Platform\OrchidServiceProvider;
-use Orchid\Screen\Actions\Menu;
-use Orchid\Support\Color;
 
 class PlatformProvider extends OrchidServiceProvider
 {
@@ -25,33 +23,6 @@ class PlatformProvider extends OrchidServiceProvider
 
         // ...
     }
-
-    /**
-     * Register the application menu.
-     *
-     * @return Menu[]
-     */
-    public function menu(): array
-    {
-        return [
-            Menu::make('About ORCHID and Laravel')
-                ->icon('bs.book')
-                ->title('Navigation')
-                ->route(config('platform.index')),
-
-            Menu::make(__('Users'))
-                ->icon('bs.people')
-                ->route('platform.systems.users')
-                ->permission('platform.systems.users')
-                ->title(__('Access Controls')),
-
-            Menu::make(__('Roles'))
-                ->icon('bs.shield')
-                ->route('platform.systems.roles')
-                ->permission('platform.systems.roles')
-                ->divider(),
-    ];
-}
 
     /**
      * Register permissions for the application.

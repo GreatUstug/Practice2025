@@ -94,8 +94,4 @@ class PostResource extends Resource
         return 5;
     }
 
-    public static function permission(): ?string
-    {
-        return 'private-post-resource';
-    }
 }
