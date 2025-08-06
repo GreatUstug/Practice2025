@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Models\Post;
 use App\Validators\PostValidator;
 
-class PostCreateService
+class PostService
 {
     public function createPost(array $data): Post
     {

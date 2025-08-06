@@ -13,7 +13,7 @@ class AllMyPostsController extends Controller
         $this->showAllMyService = $showAllMyService;
     }
     
-    public function showallmy(Request $request)
+    public function ShowAllMy(Request $request)
     {
         try {
             $publications = $this->showAllMyService->getAllMyPosts($request);

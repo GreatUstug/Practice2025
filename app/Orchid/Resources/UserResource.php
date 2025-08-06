@@ -21,12 +21,20 @@ class UserResource extends Resource
      *
      * @return array
      */
+    
     public function fields(): array
     {
         return [
             Input::make('name')
                 ->title('name')
                 ->placeholder('Enter name here'),
+            Input::make('email')
+                ->title('email')
+                ->placeholder('Enter email here'),
+            Input::make('password')
+                ->title('password')
+                ->type('password')
+                ->placeholder('Enter password here'),
         ];
     }
 

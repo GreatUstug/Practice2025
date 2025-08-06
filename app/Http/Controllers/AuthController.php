@@ -14,7 +14,7 @@ class AuthController extends Controller
         $this->authService = $authService;
     }
 
-    public function login(Request $request)
+    public function Login(Request $request)
     {
         try {
             

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Hash;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
 use Orchid\Filters\Types\WhereDateStartEnd;
@@ -38,6 +39,24 @@ class User extends Authenticatable
         'permissions',
     ];
 
+    protected static function booted()
+    {
+        parent::booted();
+
+        static::creating(function ($user) {
+            if (!empty($user->password)) {
+                $user->password = Hash::make($user->password);
+            }
+        });
+
+
+        static::updating(function ($user) {
+            if (!empty($user->getDirty()['password'])) {
+                $user->password = Hash::make($user->getDirty()['password']);
+            }
+        });
+    }
+
     /**
      * The attributes that should be cast to native types.
      *
@@ -54,11 +73,11 @@ class User extends Authenticatable
      * @var array
      */
     protected $allowedFilters = [
-           'id'         => Where::class,
-           'name'       => Like::class,
-           'email'      => Like::class,
-           'updated_at' => WhereDateStartEnd::class,
-           'created_at' => WhereDateStartEnd::class,
+        'id'         => Where::class,
+        'name'       => Like::class,
+        'email'      => Like::class,
+        'updated_at' => WhereDateStartEnd::class,
+        'created_at' => WhereDateStartEnd::class,
     ];
 
     /**

@@ -12,7 +12,7 @@ class RegistrController extends Controller
     {
         $this->registrService = $registrService;
     }
-    public function registr(Request $request)
+    public function Registr(Request $request)
     {
         try{
             $token = $this->registrService->registrUser($request->all());

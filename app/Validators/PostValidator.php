@@ -9,7 +9,7 @@ class PostValidator
     {
         Validator::make($data, [
             'title' => 'required|string|max:255',
-            'text' => 'required|string',
+            'text' => 'required|string|max:225',
         ])->validate();
     }
 }

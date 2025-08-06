@@ -18,11 +18,8 @@ class AuthService
             throw new \Exception("User does not exist");
         }
 
-        $deviceName = $data['device_name'] ?? 'default_device';
-
-
         return [
-            'token' => $user->createToken($deviceName)->plainTextToken,
+            'token' => $user->createToken('web')->plainTextToken,
             'user_id' => $user->id,
         ];
     }

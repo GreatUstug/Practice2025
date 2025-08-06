@@ -15,7 +15,7 @@ class AllPostsController extends Controller
         $this->showAllService = $showAllService;
     }
 
-    public function showall(Request $request)
+    public function ShowAll(Request $request)
     {
         try {
             $publications = $this->showAllService->getAllPosts($request);
