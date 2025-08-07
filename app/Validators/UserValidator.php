@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Validator;
 
 class UserValidator
 {
-    public static function validateRegistr(array $data)
+    public static function ValidateRegistr(array $data)
     {
         Validator::make($data, [
             'name' => 'required|string|max:255',
@@ -15,11 +15,11 @@ class UserValidator
         ])->validate();
     }
 
-    public static function validateAuth(array $data)
+    public static function ValidateAuth(array $data)
     {
         Validator::make($data, [
             'email' => 'required|email',
-            'password' => 'required',
+            'password' => 'required|string|max:225',
             'device_name' => 'nullable|string|max:255'
         ])->validate();
     }

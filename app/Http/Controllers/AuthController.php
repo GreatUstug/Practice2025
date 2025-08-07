@@ -18,7 +18,7 @@ class AuthController extends Controller
     {
         try {
             
-            $result = $this->authService->authUser($request->all());
+            $result = $this->authService->AuthUser($request->all());
 
             return response()->json([
                 'access_token' => $result['token'],
@@ -32,5 +32,20 @@ class AuthController extends Controller
                   'details' => $e->getMessage()
               ], 400);
           }
+    }
+
+    public function Reg(Request $request)
+    {
+        try{
+            $token = $this->authService->RegUser($request->all());
+            return response()->json(['message' => 'User create successfulle!',
+                                           'access_token' => $token,
+                                           'token_type' => 'Bearer'], 201);
+        } catch (\Throwable $e) {
+            return response()->json([
+            'message' => 'Internal server error',
+            'details' => $e->getMessage()
+            ], 500);
+        }
     }
 }

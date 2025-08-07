@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Validator;
 
 class PostValidator
 {
-    public static function validateCreate(array $data)
+    public static function ValidateCreate(array $data)
     {
         Validator::make($data, [
             'title' => 'required|string|max:255',
