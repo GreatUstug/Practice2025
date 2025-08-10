@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Services\AuthService;
+use App\Http\Requests\AuthRequest;
+use App\Http\Requests\RegRequest;
 
 class AuthController extends Controller
 {
@@ -14,38 +15,21 @@ class AuthController extends Controller
         $this->authService = $authService;
     }
 
-    public function Login(Request $request)
+    public function Login(AuthRequest $request)
     {
-        try {
-            
-            $result = $this->authService->AuthUser($request->all());
-
-            return response()->json([
-                'access_token' => $result['token'],
-                'token_type' => 'Bearer',
-                'user_id' => $result['user_id'],
-            ], 200);
-          }
-        catch (\Throwable $e) {
-              return response()->json([
-                  'message' => 'Error during request processing.',
-                  'details' => $e->getMessage()
-              ], 400);
-          }
+        $result = $this->authService->AuthUser($request->validated());
+        return response()->json([
+            'access_token' => $result['token'],
+            'token_type' => 'Bearer',
+            'user_id' => $result['user_id'],
+        ], 200);
     }
 
-    public function Reg(Request $request)
+    public function Reg(RegRequest $request)
     {
-        try{
-            $token = $this->authService->RegUser($request->all());
-            return response()->json(['message' => 'User create successfulle!',
-                                           'access_token' => $token,
-                                           'token_type' => 'Bearer'], 201);
-        } catch (\Throwable $e) {
-            return response()->json([
-            'message' => 'Internal server error',
-            'details' => $e->getMessage()
-            ], 500);
-        }
+        $token = $this->authService->RegUser($request->validated());
+        return response()->json(['message' => 'User create successfulle!',
+                                       'access_token' => $token,
+                                       'token_type' => 'Bearer'], 201);
     }
 }

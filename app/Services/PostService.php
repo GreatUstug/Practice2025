@@ -3,14 +3,12 @@
 namespace App\Services;
 
 use App\Models\Post;
-use App\Validators\PostValidator;
 
 
 class PostService
 {
     public function CreatePost(array $data): Post
     {
-        PostValidator::ValidateCreate($data);
         return Post::create($data);
     }
 

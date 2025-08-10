@@ -5,6 +5,9 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Laravel\Sanctum\Http\Middleware\CheckAbilities;
 use Laravel\Sanctum\Http\Middleware\CheckForAnyAbility;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -18,8 +21,27 @@ return Application::configure(basePath: dirname(__DIR__))
         'abilities' => CheckAbilities::class,
         'ability' => CheckForAnyAbility::class,
     ]);
-    
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->render(function (ValidationException $e, Request $request) {
+            return response()->json([
+                'errors' => $e->validator->messages(),
+                'message' => 'Validation error occurred.'
+            ], 422);
+        });
+
+        $exceptions->render(function (NotFoundHttpException $e, Request $request) {
+            return response()->json([
+                'message' => 'Resource not found.',
+                'path' => $request->url(),
+            ], 404);
+        });
+
+        $exceptions->render(function (\Throwable $e, Request $request) {
+            return response()->json([
+                'message' => 'An unexpected error has occurred.',
+                'debug_message' => env('APP_DEBUG') ? $e->getMessage() : null,
+            ], 500);
+        });
     })->create();

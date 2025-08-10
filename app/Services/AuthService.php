@@ -3,14 +3,12 @@
 namespace App\Services;
 
 use App\Models\User;
-use App\Validators\UserValidator;
 use Illuminate\Support\Facades\Hash;
 
 class AuthService
 {
     public function AuthUser(array $data): array
     {
-        UserValidator::validateAuth($data);
 
         $user = User::where('email', $data['email'])->first();
 
@@ -26,7 +24,6 @@ class AuthService
 
     public function RegUser(array $data): string
     {
-        UserValidator::validateRegistr($data);
         $data['password'] = Hash::make($data['password']);
         $user = User::create($data);
         $token = $user->createToken('web')->plainTextToken;
