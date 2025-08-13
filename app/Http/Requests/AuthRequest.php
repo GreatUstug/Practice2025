@@ -22,7 +22,7 @@ class AuthRequest extends FormRequest
     {
         return [
             'email.required'     => 'The email is required.',
-            'email.string'       => 'The email must be a format *****@*****.**',
+            'email.email'       => 'The email must be a format valid',
             'password.required'  => 'The password is required.',
             'password.string'    => 'The pasword must be a string.',
             'password.max:225'   => 'The password may not be greater than 255 characters.',

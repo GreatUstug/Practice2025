@@ -7,7 +7,7 @@ use App\Http\Requests\CreatePostRequest;
 use App\Http\Requests\ShowAllRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
-
+use App\Http\Resources\PostCollection;
 class PostController extends Controller
 {
     protected $postService;
@@ -27,15 +27,15 @@ class PostController extends Controller
     {
         $params = $request->validated();
         $publications = $this->postService->GetAllPosts($params);
-        return response()->json($publications, 200);
+        return new PostCollection($publications);
     }
 
-    public function ShowAllMy(Request $request)
+    public function ShowAllMy(ShowAllRequest $request)
     {
         $params = $request->validated();
         $user_id = Auth::id();
         $params['user_id'] = $user_id;
         $publications = $this->postService->GetAllPosts($params);
-        return response()->json($publications, 200);
+        return new PostCollection($publications);
     }
 }

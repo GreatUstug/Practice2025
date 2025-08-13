@@ -26,7 +26,7 @@ class RegRequest extends FormRequest
             'name.string'        => 'The name of user must be a string.',
             'name.max:225'       => 'The name of user may not be greater than 255 characters.',
             'email.required'     => 'The email is required.',
-            'email.string'       => 'The email must be a format *****@*****.**',
+            'email.email'       => 'The email must be valid',
             'email.unique:users' => 'The email must be unique.',
             'password.required'  => 'The password is required.',
             'password.string'    => 'The pasword must be a string.',

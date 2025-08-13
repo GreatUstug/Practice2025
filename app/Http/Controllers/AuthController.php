@@ -28,8 +28,10 @@ class AuthController extends Controller
     public function Reg(RegRequest $request)
     {
         $token = $this->authService->RegUser($request->validated());
-        return response()->json(['message' => 'User create successfulle!',
-                                       'access_token' => $token,
-                                       'token_type' => 'Bearer'], 201);
+        return response()->json([
+            'message' => 'User create successfully!',
+            'access_token' => $token,
+            'token_type' => 'Bearer'
+        ], 201);
     }
 }
