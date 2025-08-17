@@ -15,7 +15,9 @@
         "laravel/telescope": "^5.11",
         "laravel/tinker": "^2.10.1",
         "orchid/crud": "^4.4",
-        "orchid/platform": "^14.52"
+        "orchid/fortify": "^0.0.12",
+        "orchid/platform": "^14.52",
+        "spatie/laravel-permission": "^6.21"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
